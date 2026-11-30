@@ -92,6 +92,11 @@
     <h2>Quiz: Phish or Legit?</h2>
     <p>Read each email and decide if it is phishing or legit.</p>
 
+    <p>Enter your first name (optional):</p>
+    <input type="text" id="nameBox" maxlength="20" box-="square">
+    <button onclick="saveName()">Save</button>
+    <p id="nameMessage"></p>
+
     <h3>Email 1</h3>
     <div class="email">
         <p><b>From:</b> Northbank Security &lt;alerts@northbank-verify-login.net&gt;</p>
@@ -144,6 +149,23 @@
 
         var score = 0;
         var answered = 0;
+        var userName = "";
+
+        function saveName() {
+            var name = document.getElementById("nameBox").value.trim();
+            var message = document.getElementById("nameMessage");
+
+            if (name == "") {
+                message.textContent = "Please type a name first.";
+            } else if (name.length > 20) {
+                message.textContent = "Your name can only be 20 letters or less.";
+            } else if (!/^[A-Za-z ]+$/.test(name)) {
+                message.textContent = "Your name can only have letters and spaces.";
+            } else {
+                userName = name;
+                message.textContent = "Hi " + userName + ", good luck!";
+            }
+        }
 
         function checkAnswer(questionNumber, userAnswer) {
             var answerText = document.getElementById("answer" + questionNumber);
@@ -153,17 +175,21 @@
             }
 
             if (userAnswer == correctAnswers[questionNumber]) {
-                answerText.innerHTML = "Correct! " + explanations[questionNumber];
+                answerText.textContent = "Correct! " + explanations[questionNumber];
                 score = score + 1;
             } else {
-                 answerText.innerHTML = "Wrong! " + explanations[questionNumber];
+                answerText.textContent = "Wrong! " + explanations[questionNumber];
             }
 
             answerText.style.display = "block";
             answered = answered + 1;
 
             if (answered == 3) {
-                document.getElementById("score").innerHTML = "Your score: " + score + " out of 3";
+                if (userName == "") {
+                    document.getElementById("score").textContent = "Your score: " + score + " out of 3";
+                } else {
+                    document.getElementById("score").textContent = userName + ", your score: " + score + " out of 3";
+                }
             }
         }
     </script>
