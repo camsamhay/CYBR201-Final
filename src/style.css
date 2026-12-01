@@ -1,0 +1,84 @@
+@layer base, utils, components;
+
+/* asciinema */
+@import 'asciinema-player/dist/bundle/asciinema-player.css';
+
+/* webtui base and components */
+@import "@webtui/css/base.css";
+@import "@webtui/css/components/accordion.css";
+@import "@webtui/css/components/badge.css";
+@import "@webtui/css/utils/box.css";
+@import "@webtui/css/components/button.css";
+@import "@webtui/css/components/checkbox.css";
+@import "@webtui/css/components/dialog.css";
+@import "@webtui/css/components/typography.css";
+@import "@webtui/css/components/separator.css";
+@import "@webtui/css/components/switch.css";
+
+/* fonts */
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-400-italic.css";
+@import "@fontsource/ibm-plex-mono/latin-700.css";
+@import "@fontsource/ibm-plex-mono/latin-700-italic.css";
+
+/* vitesse theme; make sure this is imported last */
+@import "@webtui/theme-vitesse";
+
+@layer base {
+    :root {
+    --font-family: 'IBM Plex Mono', monospace;
+    }
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    word-break: normal;
+}
+
+nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 1lh 2ch;
+    white-space: nowrap;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+}
+
+article {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+#main-scroll {
+    position: relative;
+    flex-grow: 1;
+}
+
+#main-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1lh;
+    padding: 1lh 1ch;
+    overflow-y: auto;
+}
+
+[box-] {
+    margin: 1ch;
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+

@@ -1,7 +1,14 @@
 {
-  "dependencies": {
+  "devDependencies": {
     "@webtui/css": "^0.1.10",
-    "@webtui/theme-gruvbox": "^0.0.3",
-    "asciinema-player": "^3.18.1"
+    "@webtui/theme-vitesse": "^0.0.3",
+    "asciinema-player": "^3.19.0",
+    "esbuild": "^0.28.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.0"
   }
 }
