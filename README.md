@@ -3,10 +3,10 @@ An interactive educational website aimed at beginner cybersecurity students. Spl
 ## Hosting
 The site is hosted [here](https://cybercamp.alexandrianlab.com/)
 ## References
-[WebTUI](https://webtui.ironclad.sh/) - used as a CSS library
-[Caddy](https://caddyserver.com/) - used to host the site
-[IBM Plex Mono](https://www.ibm.com/plex/) - used as the global font
-[ESBuild](https://esbuild.github.io/) - used to bundle CSS and JS into static files
-[Asciinema Player](https://asciinema.org/) - terminal recorder used to provide examples for concepts
+- [WebTUI](https://webtui.ironclad.sh/) - used as a CSS library
+- [Caddy](https://caddyserver.com/) - used to host the site
+- [IBM Plex Mono](https://www.ibm.com/plex/) - used as the global font
+- [ESBuild](https://esbuild.github.io/) - used to bundle CSS and JS into static files
+- [Asciinema Player](https://asciinema.org/) - terminal recorder used to provide examples for concepts
  
 
