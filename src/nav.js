@@ -1,6 +1,7 @@
 const pages = [
     { href: "phishing.html", label: "Phishing" },
     { href: "netsec.html", label: "Network Security" },
+    { href: "security-principles.html", label: "Security Principles" },
     { href: "webdev.html", label: "Secure Web Development" },
     { href: "contact.html", label: "Contact" },
 ];

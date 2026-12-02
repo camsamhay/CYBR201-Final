@@ -1,48 +1,41 @@
 <!doctype html>
-<html lang="en" data-webtui-theme="gruvbox-dark-medium">
+<html lang="en" data-webtui-theme="vitesse-light-soft">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="/dist/style.css">
+    <script type="module" src="/dist/site.js"></script>
     <title>Security Principles | Cyber Camp</title>
 </head>
 <body>
-    <main>
-        <p><a href="index.html">Back to Cyber Camp</a></p>
-        <h1># Security Principles</h1>
-        <p class="intro">Least privilege means giving each person or program only the permissions it needs to do its job.</p>
+    <nav id="top-nav" box-="round"></nav>
+    <p><a href="/index.html">Back to Cyber Camp</a></p>
+        <div class="biggest-box" box-="round" shear-="top">
+            <header>
+                <div is-="badge" variant-="background0">
+                    <h1>Security Principles</h1>
+                </div>
+            </header>
+            <div class="main-scroll">
+                <main class="main-content">
+                    <p class="intro">Least privilege means giving each person or program only the permissions it needs to do its job.</p>
 
-        <section box-="round" shear-="top" aria-labelledby="why-it-matters">
-            <div class="header">
-                <h2 id="why-it-matters">Why it matters</h2>
-            </div>
-            <div class="content">
-                <p>Every extra permission is another action an account can take by mistake or after someone steals its credentials. A read-only account can still expose the information it can see, but its permissions prevent it from changing that information.</p>
-            </div>
-        </section>
+                    <h2 id="why-it-matters">Why it matters</h2>
+                    <p class="definitions">Every extra permission is another action an account can take by mistake or after someone steals its credentials. A read-only account can still expose the information it can see, but its permissions prevent it from changing that information.</p>
 
-        <section box-="round" shear-="top" aria-labelledby="example">
-            <div class="header">
-                <h2 id="example">Least privilege on GitHub</h2>
-            </div>
-            <div class="content">
-                <p>A teammate who writes a lesson needs a way to submit changes. They can work on a branch and open a pull request so the group can review the update. Repository administration, such as changing access settings, can stay with the people responsible for managing the project.</p>
-                <p>To apply this principle, identify the task, grant the permissions it requires, and remove temporary access when the task ends.</p>
-            </div>
-        </section>
+                    <h2 id="example">Least privilege on GitHub</h2>
+                    <p class="definitions">A teammate who writes a lesson needs a way to submit changes. They can work on a branch and open a pull request so the group can review the update. Repository administration, such as changing access settings, can stay with the people responsible for managing the project.</p>
+                    <p class="definitions">To apply this principle, identify the task, grant the permissions it requires, and remove temporary access when the task ends.</p>
 
-        <section box-="round" shear-="top" aria-labelledby="practice">
-            <div class="header">
-                <h2 id="practice">Quick check</h2>
+                    <h2 id="practice">Quick check</h2>
+                    <p class="definitions">A support worker needs to look up ticket status. What permissions should the ticketing system give them?</p>
+
+                    <details>
+                        <summary>Reveal the answer</summary>
+                        <p class="definitions">Give them read access to the tickets they support. If their job later includes resolving tickets, give them permission to update the relevant ticket status and review whether they still need that access when their role changes.</p>
+                    </details>
+                </main>
             </div>
-            <div class="content">
-                <p>A support worker needs to look up ticket status. What permissions should the ticketing system give them?</p>
-                <details>
-                    <summary>Reveal the answer</summary>
-                    <p>Give them read access to the tickets they support. If their job later includes resolving tickets, give them permission to update the relevant ticket status and review whether they still need that access when their role changes.</p>
-                </details>
-            </div>
-        </section>
-    </main>
+        </div>
 </body>
 </html>

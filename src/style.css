@@ -91,18 +91,18 @@ h3 {
     color: var(--yellow);
 }
 
-#biggest-box {
+.biggest-box {
     display: flex;
     flex-direction: column;
     flex-grow: 1;
 }
 
-#main-scroll {
+.main-scroll {
     position: relative;
     flex-grow: 1;
 }
 
-#main-content {
+.main-content {
     position: absolute;
     inset: 0;
     display: flex;
@@ -120,7 +120,7 @@ button {
     flex-shrink: 0;
 }
 
-#intro, .definitions {
+.intro, .definitions {
     /*font-family: "IBM Plex Sans";*/
     font-size: 14px;
 }
