@@ -11,6 +11,7 @@
 @import "@webtui/css/components/button.css";
 @import "@webtui/css/components/checkbox.css";
 @import "@webtui/css/components/dialog.css";
+@import "@webtui/css/components/textarea.css";
 @import "@webtui/css/components/typography.css";
 @import "@webtui/css/components/separator.css";
 @import "@webtui/css/components/switch.css";
@@ -34,7 +35,7 @@ body {
     display: flex;
     flex-direction: column;
     width: 100vw;
-    height: 100vh;
+    height: 100dvh;
     margin: 0;
     word-break: normal;
 }
@@ -42,9 +43,33 @@ body {
 nav {
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1ch;
     justify-content: space-between;
     padding: 1lh 2ch;
-    white-space: nowrap;
+}
+
+#top-nav a {
+    color: var(--blue);
+    text-decoration: none;
+}
+
+#top-nav a:hover, #top-nav a:focus-visible {
+    color: var(--purple);
+}
+
+#top-nav a[aria-current="page"] {
+    font-weight: bold;
+    text-decoration: none;
+}
+
+#top-nav.nav-stacked {
+    flex-direction: column;   /* links and the switch stack vertically */
+    align-items: center;      /* each item centered inside the box */
+    justify-content: center;
+    gap: 1lh;
+    text-align: center;
+    margin: auto;             /* centers the box in the page, shrinking it to fit its content */
 }
 
 header {
@@ -52,7 +77,21 @@ header {
     justify-content: space-between;
 }
 
-article {
+h1 {
+    font-size: 20px;
+}
+
+h2 {
+    font-size: 18px;
+    color: var(--orange);
+}
+
+h3 {
+    font-size: 16px;
+    color: var(--yellow);
+}
+
+#biggest-box {
     display: flex;
     flex-direction: column;
     flex-grow: 1;
@@ -73,6 +112,19 @@ article {
     overflow-y: auto;
 }
 
+#main-content > * {
+    flex-shrink: 0;
+}
+
+button {
+    flex-shrink: 0;
+}
+
+#intro, .definitions {
+    /*font-family: "IBM Plex Sans";*/
+    font-size: 14px;
+}
+
 [box-] {
     margin: 1ch;
 }
@@ -81,4 +133,16 @@ dialog::backdrop {
     background-color: rgba(0, 0, 0, 0.5);
 }
 
+.example-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1lh;
+}
 
+.dialog-btn:hover {
+    color: var(--orange);
+}
+
+.dialog-btn:focus-visible {
+    background-color: color-mix(in srgb, var(--orange) 25%, transparent);
+}

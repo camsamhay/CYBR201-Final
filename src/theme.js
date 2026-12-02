@@ -1,5 +1,3 @@
-import * as AsciinemaPlayer from 'asciinema-player';
-
 const root = document.documentElement;
 const mq = window.matchMedia("(prefers-color-scheme: dark)"); //browser preference
 const themes = ["light", "dark"];
@@ -23,7 +21,7 @@ function saveTheme(name) {
 // modifies an attribute of the root element
 function applyTheme(name) {
     if (!themes.includes(name)) return;
-    root.setAttribute("data-webtui-theme", `vitesse-${name}`);
+    root.setAttribute("data-webtui-theme", `vitesse-${name}-soft`);
 }
 
 // applies the saved theme if it exists, OS preference if it does not
@@ -32,7 +30,7 @@ applyTheme(getSavedTheme() ?? (mq.matches ? "dark" : "light"));
 // listens for a button click to switch the theme
 document.addEventListener("DOMContentLoaded", () => {
     document.querySelector('#theme-toggle').addEventListener("click", () => {
-        const isDark = root.getAttribute("data-webtui-theme") === "vitesse-dark";
+        const isDark = root.getAttribute("data-webtui-theme") === "vitesse-dark-soft";
         const next = isDark ? "light" : "dark";
         applyTheme(next);
         saveTheme(next);
@@ -43,11 +41,3 @@ document.addEventListener("DOMContentLoaded", () => {
 mq.addEventListener("change", e => {
     if (!getSavedTheme()) applyTheme(e.matches ? "dark" : "light");
 });
-
-// asciinema player
-const player = document.getElementById('dns-demo');
-if (player) {
-    AsciinemaPlayer.create('/assets/dns-demo.cast', player, {
-        loop: true
-    })
-}
